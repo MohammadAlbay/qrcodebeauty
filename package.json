@@ -1,0 +1,37 @@
+{
+  "name": "@itstage/qrcodebeauty",
+  "version": "1.0.0",
+  "description": "A fully-styleable, framework-agnostic QR code generator.",
+  "license": "ISC",
+  "author": "itstage",
+  "type": "module",
+  "main": "./dist/qrcodebeauty.cjs",
+  "module": "./dist/qrcodebeauty.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/qrcodebeauty.js",
+      "require": "./dist/qrcodebeauty.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "test:core": "npm run build:test && node dist_test/tests/core.test.js",
+    "test:style": "npm run build:test && node dist_test/tests/style.test.js",
+    "test:scan": "npm run build:test && node dist_test/tests/scannability.test.js",
+    "test": "npm run test:core && npm run test:style && npm run test:scan",
+    "build:test": "tsc -p tsconfig.test.json",
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0",
+    "vite": "^8.1.0",
+    "vite-plugin-dts": "^4.5.4"
+  }
+}
